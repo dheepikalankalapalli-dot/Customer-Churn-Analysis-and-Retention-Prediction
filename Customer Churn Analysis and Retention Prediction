@@ -1,0 +1,23 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load dataset
+df = pd.read_csv("customer_churn.csv")
+
+# Display basic information
+print(df.head())
+
+# Check churn count
+print(df['Churn'].value_counts())
+
+# Analyze average monthly charges
+avg_charges = df.groupby('Churn')['MonthlyCharges'].mean()
+print(avg_charges)
+
+# Plot churn distribution
+df['Churn'].value_counts().plot(kind='bar')
+
+plt.title("Customer Churn Analysis")
+plt.xlabel("Churn")
+plt.ylabel("Count")
+plt.show()
